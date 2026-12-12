@@ -1,0 +1,496 @@
+/* Админ-панель «Кактус» — та же тёплая палитра, упрощённая разметка. */
+
+:root {
+    --background: hsl(40 43% 97%);
+    --foreground: hsl(24 25% 14%);
+    --card: hsl(38 45% 99%);
+    --primary: hsl(18 60% 46%);
+    --primary-dark: hsl(18 60% 40%);
+    --primary-soft: hsl(18 60% 46% / 0.1);
+    --primary-foreground: hsl(40 50% 97%);
+    --muted-foreground: hsl(25 12% 42%);
+    --accent: hsl(96 22% 88%);
+    --accent-foreground: hsl(110 22% 20%);
+    --border: hsl(32 22% 87%);
+    --danger: hsl(0 70% 48%);
+    --radius: 1rem;
+    --shadow-sm: 0 1px 2px hsl(24 25% 14% / 0.06);
+    --shadow-md: 0 4px 14px hsl(24 25% 14% / 0.1);
+    --font-display: "Comfortaa", "Trebuchet MS", sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body.admin {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.container {
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* ---------------- Верхняя панель ---------------- */
+
+.admin-topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+}
+
+.admin-topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.admin-topbar__brand svg {
+    color: var(--primary);
+}
+
+.admin-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-main {
+    padding-block: 1.75rem 4rem;
+}
+
+/* ---------------- Кнопки ---------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn--lg {
+    height: 2.75rem;
+    padding-inline: 1.75rem;
+}
+
+.btn--small {
+    height: 2.125rem;
+    padding-inline: 0.875rem;
+    font-size: 0.8125rem;
+}
+
+.btn--primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn--outline {
+    border: 1px solid var(--border);
+    background: var(--card);
+}
+
+.btn--outline:hover {
+    background: var(--accent);
+}
+
+/* ---------------- Вход ---------------- */
+
+.login-card {
+    max-width: 24rem;
+    margin: 3rem auto 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.login-card__title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.login-card__hint {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.login-card__form {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* ---------------- Вкладки ---------------- */
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 1.25rem;
+}
+
+.admin-tabs__link {
+    border-radius: 999px;
+    padding: 0.4375rem 1rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-tabs__link:hover {
+    background: var(--accent);
+    color: var(--foreground);
+}
+
+.admin-tabs__link--active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+}
+
+/* ---------------- Уведомления ---------------- */
+
+.notice {
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+}
+
+.notice--success {
+    background: var(--accent);
+    color: var(--accent-foreground);
+}
+
+.notice--error {
+    background: hsl(0 70% 48% / 0.1);
+    color: var(--danger);
+}
+
+.notice--warning {
+    background: hsl(38 90% 50% / 0.14);
+    color: hsl(28 80% 30%);
+}
+
+/* ---------------- Форма ---------------- */
+
+.admin-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 720px) {
+    .admin-form {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 2rem;
+    }
+
+    .field--full,
+    .rep,
+    .admin-form__footer {
+        grid-column: 1 / -1;
+    }
+}
+
+.field {
+    display: grid;
+    gap: 0.375rem;
+    align-content: start;
+}
+
+.field__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+}
+
+.field__input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: #fff;
+    color: var(--foreground);
+    font: inherit;
+}
+
+textarea.field__input {
+    height: auto;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.field__input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 0;
+    border-color: var(--primary);
+}
+
+.field__hint {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+/* ---------------- Поле картинки ---------------- */
+
+.field--image {
+    gap: 0.5rem;
+}
+
+.field__image-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.field__thumb {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 4.375rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    overflow: hidden;
+}
+
+.field__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.field__thumb-empty {
+    padding: 0.25rem;
+    font-size: 0.625rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--muted-foreground);
+}
+
+.field__thumb-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+}
+
+.field__file {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+    font-size: 0.8125rem;
+}
+
+.field__file-input {
+    width: 100%;
+    max-width: 100%;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+
+.field__file-input::file-selector-button {
+    margin-right: 0.5rem;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.field__file-input::file-selector-button:hover {
+    background: var(--accent);
+}
+
+.field--checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding-block: 0.5rem;
+}
+
+.field--checkbox input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primary);
+}
+
+/* ---------------- Повторяемые блоки ---------------- */
+
+.rep {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.rep__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.rep__title {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.rep__list {
+    display: grid;
+    gap: 1rem;
+}
+
+.rep__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: hsl(40 43% 98%);
+    padding: 1rem;
+}
+
+.rep__row-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 720px) {
+    .rep__row-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rep__row-main .field--full {
+        grid-column: 1 / -1;
+    }
+}
+
+.rep__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: start;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+    background: var(--card);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.rep__remove:hover {
+    color: var(--danger);
+    border-color: hsl(0 70% 48% / 0.4);
+    background: hsl(0 70% 48% / 0.06);
+}
+
+.rep__template {
+    display: none;
+}
+
+.admin-form__footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------------- Доступность ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
